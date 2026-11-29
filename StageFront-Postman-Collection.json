@@ -1,0 +1,13 @@
+{
+  "info": {"name":"StageFront Ticketing API","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "item":[
+    {"name":"Register","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://localhost:8080/users/register","body":{"mode":"raw","raw":"{\n  \"username\": \"demo\",\n  \"password\": \"demo123\"\n}","options":{"raw":{"language":"json"}}}}},
+    {"name":"Login","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://localhost:8080/users/login","body":{"mode":"raw","raw":"{\n  \"username\": \"demo\",\n  \"password\": \"demo123\"\n}","options":{"raw":{"language":"json"}}}}},
+    {"name":"Create Event","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}],"url":"http://localhost:8080/events","body":{"mode":"raw","raw":"{\n  \"name\": \"StageFront Live Concert\",\n  \"venue\": \"City Arena\",\n  \"eventDate\": \"2027-01-15T19:00:00\",\n  \"totalSeats\": 100\n}","options":{"raw":{"language":"json"}}}}},
+    {"name":"Create Inventory","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}],"url":"http://localhost:8080/bookings/inventory","body":{"mode":"raw","raw":"{\n  \"eventId\": 1,\n  \"totalSeats\": 100\n}","options":{"raw":{"language":"json"}}}}},
+    {"name":"Book Tickets","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}],"url":"http://localhost:8080/bookings","body":{"mode":"raw","raw":"{\n  \"eventId\": 1,\n  \"userId\": \"demo\",\n  \"quantity\": 2\n}","options":{"raw":{"language":"json"}}}}},
+    {"name":"List Events","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"http://localhost:8080/events"}},
+    {"name":"List Bookings","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"http://localhost:8080/bookings"}},
+    {"name":"Cancel Booking 1","request":{"method":"DELETE","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"http://localhost:8080/bookings/1"}}
+  ]
+}
